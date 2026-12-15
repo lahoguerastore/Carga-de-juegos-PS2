@@ -105,15 +105,12 @@
     color: #e6e6e6;
     margin-bottom: 14px;
   }
-  .store-contact-line {
-    font-size: 15px;
-    color: #e6e6e6;
-    margin-bottom: 20px;
-  }
-  .store-contact-line a {
+  .social-heading {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
     color: #ffffff;
-    text-decoration: underline;
-    font-weight: 500;
+    margin: 18px 0 12px 0;
   }
 
   /* Botones sociales (WhatsApp, Facebook, Instagram) */
@@ -174,7 +171,7 @@
     color: #ffffff;
   }
 
-  /* Carrusel infinito de destacados */
+  /* Carrusel infinito de destacados estilo listado */
   .ps2-carrusel-contenedor {
     width: 100%;
     max-width: 100%;
@@ -185,9 +182,9 @@
   }
   .ps2-carrusel-track {
     display: inline-flex;
-    gap: 12px;
+    gap: 8px;
     width: max-content;
-    animation: ps2Scroll 20s linear infinite;
+    animation: ps2Scroll 22s linear infinite;
   }
   @media (hover: hover) {
     .ps2-carrusel-track:hover {
@@ -195,24 +192,25 @@
     }
   }
   .ps2-carrusel-item {
-    width: 140px;
-    height: 190px;
+    width: 112px;
+    height: 158px;
     flex-shrink: 0;
     border-radius: 8px;
+    border: 1px solid #383838;
+    background: #2a2a2a;
     overflow: hidden;
-    background: transparent;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
   }
   .ps2-carrusel-item img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
-    background: transparent;
   }
   @media (min-width: 768px) {
     .ps2-carrusel-item {
-      width: 160px;
-      height: 220px;
+      width: 135px;
+      height: 190px;
     }
   }
   @keyframes ps2Scroll {
@@ -508,9 +506,8 @@
   <section class="store-info">
     <h2 class="store-heading">LA HOGUERA STORE: 🎮</h2>
     <p class="store-desc">✔️ Realizamos carga de juegos de PS2 vía (Pendrive/MX4SIO/HDD)</p>
-    <p class="store-contact-line">
-      Contactos click en <a href="https://wa.me/595976348162" target="_blank">WhatsApp: 0976348162</a>
-    </p>
+
+    <p class="social-heading">Síguenos en nuestras redes sociales:</p>
 
     <!-- Íconos sociales -->
     <div class="social-row">
@@ -532,29 +529,29 @@
 
     <div class="ps2-carrusel-contenedor">
       <div class="ps2-carrusel-track">
-        <!-- GRUPO 1: Tus imágenes originales -->
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/Y0bH5djM/01-DBZ-BT4.png" alt="Juego 1"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/wvk8NwXw/02-GTA-SA.png" alt="Juego 2"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/G2KVtHRN/03-MK-AN.png" alt="Juego 3"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/XJj1R45y/04-RE4.png" alt="Juego 4"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/xTwx0KmR/05-PES26.png" alt="Juego 5"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/Zn1c5SWg/06-WWE07.png" alt="Juego 6"></div>
+        <!-- GRUPO 1 -->
+        <div class="ps2-carrusel-item"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
 
-        <!-- GRUPO 2: Primera copia exacta -->
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/Y0bH5djM/01-DBZ-BT4.png" alt="Juego 1"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/wvk8NwXw/02-GTA-SA.png" alt="Juego 2"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/G2KVtHRN/03-MK-AN.png" alt="Juego 3"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/XJj1R45y/04-RE4.png" alt="Juego 4"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/xTwx0KmR/05-PES26.png" alt="Juego 5"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/Zn1c5SWg/06-WWE07.png" alt="Juego 6"></div>
+        <!-- GRUPO 2 -->
+        <div class="ps2-carrusel-item"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
 
-        <!-- GRUPO 3: Segunda copia exacta -->
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/Y0bH5djM/01-DBZ-BT4.png" alt="Juego 1"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/wvk8NwXw/02-GTA-SA.png" alt="Juego 2"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/G2KVtHRN/03-MK-AN.png" alt="Juego 3"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/XJj1R45y/04-RE4.png" alt="Juego 4"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/xTwx0KmR/05-PES26.png" alt="Juego 5"></div>
-        <div class="ps2-carrusel-item"><img src="https://i.postimg.cc/Zn1c5SWg/06-WWE07.png" alt="Juego 6"></div>
+        <!-- GRUPO 3 -->
+        <div class="ps2-carrusel-item"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
+        <div class="ps2-carrusel-item"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
       </div>
     </div>
 
