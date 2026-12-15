@@ -182,6 +182,7 @@
   }
   .ps2-carrusel-track {
     display: inline-flex;
+    align-items: flex-start;
     gap: 8px;
     width: max-content;
     animation: ps2Scroll 22s linear infinite;
@@ -193,24 +194,42 @@
   }
   .ps2-carrusel-item {
     width: 112px;
-    height: 158px;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ps2-carrusel-cover {
+    width: 100%;
+    height: 158px;
     border-radius: 8px;
     border: 1px solid #383838;
     background: #2a2a2a;
     overflow: hidden;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
   }
-  .ps2-carrusel-item img {
+  .ps2-carrusel-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
+  .ps2-carrusel-title {
+    font-size: 11.5px;
+    line-height: 1.25;
+    color: #f0f0f0;
+    text-align: center;
+    word-break: break-word;
+  }
   @media (min-width: 768px) {
     .ps2-carrusel-item {
       width: 135px;
+    }
+    .ps2-carrusel-cover {
       height: 190px;
+    }
+    .ps2-carrusel-title {
+      font-size: 12px;
     }
   }
   @keyframes ps2Scroll {
@@ -530,28 +549,82 @@
     <div class="ps2-carrusel-contenedor">
       <div class="ps2-carrusel-track">
         <!-- GRUPO 1 -->
-        <div class="ps2-carrusel-item"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
+          <span class="ps2-carrusel-title">Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
+          <span class="ps2-carrusel-title">GTA San Andreas</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
+          <span class="ps2-carrusel-title">Mortal Kombat Armageddon</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
+          <span class="ps2-carrusel-title">Resident Evil 4 [Mod Latino]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
+          <span class="ps2-carrusel-title">eFooball 2026 [Mod]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
+          <span class="ps2-carrusel-title">WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]</span>
+        </div>
 
         <!-- GRUPO 2 -->
-        <div class="ps2-carrusel-item"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
+          <span class="ps2-carrusel-title">Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
+          <span class="ps2-carrusel-title">GTA San Andreas</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
+          <span class="ps2-carrusel-title">Mortal Kombat Armageddon</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
+          <span class="ps2-carrusel-title">Resident Evil 4 [Mod Latino]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
+          <span class="ps2-carrusel-title">eFooball 2026 [Mod]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
+          <span class="ps2-carrusel-title">WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]</span>
+        </div>
 
         <!-- GRUPO 3 -->
-        <div class="ps2-carrusel-item"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
-        <div class="ps2-carrusel-item"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Dragon%20Ball%20Z%20Budokai%20Tenkaichi%204%20Beta%2014%20Rev%202%20%5BMod%20Latino%5D.jpg" alt="Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]"></div>
+          <span class="ps2-carrusel-title">Dragon Ball Z Budokai Tenkaichi 4 Beta 14 Rev 2 [Mod Latino]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/GTA%20San%20Andreas.jpg" alt="GTA San Andreas"></div>
+          <span class="ps2-carrusel-title">GTA San Andreas</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Mortal%20Kombat%20Armageddon.jpg" alt="Mortal Kombat Armageddon"></div>
+          <span class="ps2-carrusel-title">Mortal Kombat Armageddon</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/Resident%20Evil%204%20%5BMod%20Latino%5D.jpg" alt="Resident Evil 4 [Mod Latino]"></div>
+          <span class="ps2-carrusel-title">Resident Evil 4 [Mod Latino]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/eFooball%202026%20%5BMod%5D.jpg" alt="eFooball 2026 [Mod]"></div>
+          <span class="ps2-carrusel-title">eFooball 2026 [Mod]</span>
+        </div>
+        <div class="ps2-carrusel-item">
+          <div class="ps2-carrusel-cover"><img src="portadas/WWE%20SmackDown%20vs.%20Raw%202007%20%5BMod%20Comentarios%20en%20Latino%5D.jpg" alt="WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]"></div>
+          <span class="ps2-carrusel-title">WWE SmackDown vs. Raw 2007 [Mod Comentarios en Latino]</span>
+        </div>
       </div>
     </div>
 
