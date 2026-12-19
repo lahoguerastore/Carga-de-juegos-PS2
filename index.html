@@ -249,6 +249,7 @@
     padding-bottom: 10px;
     margin-bottom: 10px;
     scrollbar-width: thin;
+    scroll-margin-top: 62px;
   }
   @media (min-width: 768px) {
     .ps2-genres {
@@ -513,7 +514,7 @@
            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo.png';}else{this.style.display='none';}">
       <span class="store-nav-title">LA HOGUERA STORE</span>
     </div>
-    <button type="button" class="top-search-btn" onclick="document.getElementById('ps2SearchInput').focus()" aria-label="Buscar">🔍</button>
+    <button type="button" class="top-search-btn" onclick="irAlBuscador()" aria-label="Buscar">🔍</button>
   </nav>
 
   <!-- Banner superior -->
@@ -981,6 +982,11 @@
     const searchInput = document.getElementById("ps2SearchInput");
     const countEl = document.getElementById("ps2Count");
     const sendBtn = document.getElementById("ps2SendBtn");
+
+    function irAlBuscador() {
+      genresBar.scrollIntoView({ behavior: "smooth", block: "start" });
+      searchInput.focus({ preventScroll: true });
+    }
 
     const shortModal = document.getElementById("ps2ShortModal");
     const modalTitle = document.getElementById("ps2ModalTitle");
