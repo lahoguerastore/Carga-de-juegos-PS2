@@ -299,7 +299,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    align-items: stretch;
+    align-items: start;
   }
   @media (min-width: 600px) {
     .ps2-grid {
@@ -315,7 +315,6 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: 100%;
     cursor: pointer;
     transition: 0.15s;
     user-select: none;
@@ -323,6 +322,12 @@
   .ps2-card.selected {
     border-color: #25D366;
     background: #1c3324;
+  }
+
+  /* Espaciador de fondo vacío debajo de la grilla */
+  .ps2-spacer {
+    width: 100%;
+    pointer-events: none;
   }
 
   /* Recuadro de portada 294 x 417 */
@@ -633,6 +638,7 @@
     <div class="ps2-genres" id="ps2GenresBar" aria-label="Filtrar por género"></div>
     <input type="text" id="ps2SearchInput" class="ps2-search" placeholder="🔍 Buscar juego en el catálogo (ej: GTA, Mortal Kombat, Crash)...">
     <div class="ps2-grid" id="ps2GamesGrid"></div>
+    <div class="ps2-spacer" id="ps2Spacer" aria-hidden="true"></div>
   </main>
 
   <!-- Modal YouTube Short -->
@@ -692,7 +698,7 @@
       { nombre: "Bully", short: "https://youtube.com/shorts/sVwfao_X-PY?feature=share", generos: ["Acción / Aventura"] },
       { nombre: "Burnout 3 Takedown", short: "https://youtube.com/shorts/JVaq7sV2BZQ?feature=share", generos: ["Carreras", "Multijugador"] },
       { nombre: "Burnout Dominator", short: "https://youtube.com/shorts/V5Zv6o-Jz0g?feature=share", generos: ["Carreras", "Multijugador"] },
-      { nombre: "Burnout Revenge", short: "https://youtube.com/shorts/YZuWhREIKow?feature=share", generos: ["Carreras", "Multijugador"] },
+      { nombre: "Burnout Revenge", short: "https://youtube.com/shorts/YZuWhREIKow?si=share", generos: ["Carreras", "Multijugador"] },
       { nombre: "Call of Duty 2 Red Big One", short: "https://youtube.com/shorts/i_rSIIS0NIo?feature=share", generos: ["Acción / Aventura"] },
       { nombre: "Call of Duty 3", short: "https://youtube.com/shorts/7O-Wa-Dtp9s?feature=share", generos: ["Acción / Aventura"] },
       { nombre: "Call of Duty Finest Hour", short: "https://youtube.com/shorts/6Ttp23TEgwU?feature=share", generos: ["Acción / Aventura"] },
@@ -976,17 +982,33 @@
     ];
 
     let generoActual = "Todos";
+    let anclaScrollY = null;
     const seleccionados = new Set();
     const genresBar = document.getElementById("ps2GenresBar");
     const grid = document.getElementById("ps2GamesGrid");
+    const spacer = document.getElementById("ps2Spacer");
     const searchInput = document.getElementById("ps2SearchInput");
     const countEl = document.getElementById("ps2Count");
     const sendBtn = document.getElementById("ps2SendBtn");
 
+    function guardarAnclaBuscador() {
+      const rect = searchInput.getBoundingClientRect();
+      anclaScrollY = Math.max(0, window.scrollY + rect.top - 118);
+    }
+
     function irAlBuscador() {
       genresBar.scrollIntoView({ behavior: "smooth", block: "start" });
       searchInput.focus({ preventScroll: true });
+      guardarAnclaBuscador();
     }
+
+    searchInput.addEventListener("focus", () => {
+      guardarAnclaBuscador();
+    });
+
+    searchInput.addEventListener("blur", () => {
+      anclaScrollY = null;
+    });
 
     const shortModal = document.getElementById("ps2ShortModal");
     const modalTitle = document.getElementById("ps2ModalTitle");
@@ -1048,6 +1070,18 @@
       return texto.replace(/\b\w/g, l => l.toUpperCase());
     }
 
+    function actualizarEspaciador(cantidad) {
+      if (cantidad === 0) {
+        spacer.style.minHeight = "620px";
+      } else if (cantidad <= 2) {
+        spacer.style.minHeight = "380px";
+      } else if (cantidad <= 6) {
+        spacer.style.minHeight = "220px";
+      } else {
+        spacer.style.minHeight = "40px";
+      }
+    }
+
     function renderizar(filtro = "") {
       const texto = filtro.toLowerCase().trim();
       grid.innerHTML = "";
@@ -1059,6 +1093,8 @@
           const coincideGenero = generoActual === "Todos" || juego.generos.includes(generoActual);
           return coincideTexto && coincideGenero;
         });
+
+      actualizarEspaciador(filtrados.length);
 
       filtrados.forEach(juego => {
         const { nombre, short } = juego;
@@ -1109,7 +1145,12 @@
       sendBtn.disabled = seleccionados.size === 0;
     }
 
-    searchInput.addEventListener("input", (e) => renderizar(e.target.value));
+    searchInput.addEventListener("input", (e) => {
+      renderizar(e.target.value);
+      if (anclaScrollY !== null && window.scrollY < anclaScrollY) {
+        window.scrollTo({ top: anclaScrollY, behavior: "instant" });
+      }
+    });
 
     sendBtn.addEventListener("click", () => {
       const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
