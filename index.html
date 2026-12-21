@@ -1235,6 +1235,31 @@
       return texto.replace(/\b\w/g, l => l.toUpperCase());
     }
 
+    function obtenerCandidatosPortada(nombre) {
+      const variantes = [
+        `${nombre}.jpg`,
+        `${nombre.toLowerCase()}.jpg`,
+        `${capitalizarPalabras(nombre)}.jpg`,
+        `${nombre.toUpperCase()}.jpg`,
+        `${nombre}.png`,
+        `${nombre.toLowerCase()}.png`
+      ];
+      const unicos = Array.from(new Set(variantes));
+      return unicos.map(archivo => `portadas/${encodeURIComponent(archivo)}`);
+    }
+
+    function siguientePortada(img) {
+      const candidates = JSON.parse(img.dataset.candidates || "[]");
+      let idx = parseInt(img.dataset.idx || "0", 10);
+      idx += 1;
+      if (idx < candidates.length) {
+        img.dataset.idx = String(idx);
+        img.src = candidates[idx];
+      } else if (img.parentElement) {
+        img.parentElement.innerHTML = '<span class="ps2-cover-placeholder">294 × 417<br>Sin portada</span>';
+      }
+    }
+
     function actualizarEspaciador(cantidad) {
       if (cantidad === 0) {
         spacer.style.minHeight = "620px";
@@ -1285,13 +1310,13 @@
         const card = document.createElement("div");
         card.className = "ps2-card" + (estaElegido ? " selected" : "");
 
-        const rutaExacta = `portadas/${encodeURIComponent(nombre)}.jpg`;
-        const rutaCapitalizada = `portadas/${encodeURIComponent(capitalizarPalabras(nombre))}.jpg`;
+        const candidatos = obtenerCandidatosPortada(nombre);
+        const candidatosAttr = JSON.stringify(candidatos).replace(/"/g, "&quot;");
 
         card.innerHTML = `
           <div class="ps2-cover-box">
-            <img src="${rutaExacta}" alt="${nombre}" loading="lazy"
-                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${rutaCapitalizada}';}else{this.parentElement.innerHTML='<span class=\'ps2-cover-placeholder\'>294 × 417<br>Sin portada</span>';}">
+            <img src="${candidatos[0]}" data-candidates="${candidatosAttr}" data-idx="0" alt="${nombre}" loading="lazy"
+                 onerror="siguientePortada(this)">
           </div>
           <div class="ps2-card-body">
             <div class="ps2-card-title">${nombre}</div>
