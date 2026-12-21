@@ -469,6 +469,134 @@
     border: 0;
   }
 
+  /* Aviso sin resultados */
+  .ps2-empty-state {
+    grid-column: 1 / -1;
+    background: #2a2a2a;
+    border: 1px dashed #4a4a4a;
+    border-radius: 10px;
+    padding: 28px 16px;
+    text-align: center;
+    color: #e0e0e0;
+  }
+  .ps2-empty-state p {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #cccccc;
+  }
+  .ps2-btn-reset {
+    background: #25D366;
+    color: #000000;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* Controles extra de la barra inferior */
+  .ps2-cart-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ps2-btn-clear {
+    background: #333333;
+    color: #ff7b72;
+    border: 1px solid #4a4a4a;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ps2-btn-clear:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .ps2-cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ps2-btn-review {
+    background: #2c2c2c;
+    color: #ffffff;
+    border: 1px solid #555555;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ps2-btn-review:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Modal de revisión de pedido y formato de carga */
+  .ps2-review-list {
+    max-height: 45vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+  }
+  .ps2-review-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #2a2a2a;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .ps2-review-remove {
+    background: none;
+    border: none;
+    color: #ff7b72;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .ps2-format-section {
+    border-top: 1px solid #333333;
+    padding-top: 10px;
+  }
+  .ps2-format-label {
+    font-size: 12.5px;
+    color: #cccccc;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .ps2-format-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ps2-format-chip {
+    padding: 6px 11px;
+    border-radius: 16px;
+    border: 1px solid #444444;
+    background: #2c2c2c;
+    color: #e6e6e6;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ps2-format-chip.active {
+    background: #25D366;
+    color: #000000;
+    border-color: #25D366;
+  }
+
   /* Barra inferior fija de pedido */
   .ps2-cart-bar {
     position: fixed;
@@ -652,10 +780,37 @@
     </div>
   </div>
 
+  <!-- Modal Revisar Pedido -->
+  <div class="ps2-modal-backdrop" id="ps2ReviewModal">
+    <div class="ps2-modal-box">
+      <div class="ps2-modal-top">
+        <span class="ps2-modal-title">Tu pedido (<span id="ps2ReviewCount">0</span> juegos)</span>
+        <button type="button" class="ps2-modal-close" id="ps2ReviewClose">✕ Cerrar</button>
+      </div>
+      <div class="ps2-review-list" id="ps2ReviewList"></div>
+      <div class="ps2-format-section">
+        <span class="ps2-format-label">Formato / servicio (opcional, se agrega al mensaje):</span>
+        <div class="ps2-format-chips" id="ps2FormatChips">
+          <button type="button" class="ps2-format-chip" data-format="Pendrive">Pendrive</button>
+          <button type="button" class="ps2-format-chip" data-format="MX4SIO">MX4SIO</button>
+          <button type="button" class="ps2-format-chip" data-format="HDD">HDD</button>
+          <button type="button" class="ps2-format-chip" data-format="A domicilio">A domicilio</button>
+        </div>
+      </div>
+      <button type="button" class="ps2-btn-send" id="ps2ReviewSendBtn" style="width:100%; margin-top:4px;">Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+
   <!-- Barra inferior fija -->
   <div class="ps2-cart-bar">
-    <div class="ps2-cart-count">Añadidos: <strong id="ps2Count">0</strong></div>
-    <button type="button" class="ps2-btn-send" id="ps2SendBtn" disabled>Enviar a WhatsApp</button>
+    <div class="ps2-cart-left">
+      <div class="ps2-cart-count">Añadidos: <strong id="ps2Count">0</strong></div>
+      <button type="button" class="ps2-btn-clear" id="ps2ClearBtn" disabled>Limpiar</button>
+    </div>
+    <div class="ps2-cart-actions">
+      <button type="button" class="ps2-btn-review" id="ps2ReviewBtn" disabled>Ver lista</button>
+      <button type="button" class="ps2-btn-send" id="ps2SendBtn" disabled>WhatsApp</button>
+    </div>
   </div>
 
   <script>
@@ -989,7 +1144,16 @@
     const spacer = document.getElementById("ps2Spacer");
     const searchInput = document.getElementById("ps2SearchInput");
     const countEl = document.getElementById("ps2Count");
+    const clearBtn = document.getElementById("ps2ClearBtn");
+    const reviewBtn = document.getElementById("ps2ReviewBtn");
     const sendBtn = document.getElementById("ps2SendBtn");
+    const reviewModal = document.getElementById("ps2ReviewModal");
+    const reviewClose = document.getElementById("ps2ReviewClose");
+    const reviewList = document.getElementById("ps2ReviewList");
+    const reviewCount = document.getElementById("ps2ReviewCount");
+    const reviewSendBtn = document.getElementById("ps2ReviewSendBtn");
+    const formatChips = document.querySelectorAll(".ps2-format-chip");
+    const formatosElegidos = new Set();
 
     function guardarAnclaBuscador() {
       const rect = searchInput.getBoundingClientRect();
@@ -1096,6 +1260,23 @@
 
       actualizarEspaciador(filtrados.length);
 
+      if (filtrados.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "ps2-empty-state";
+        empty.innerHTML = `
+          <p>No se encontraron juegos con esa búsqueda o género.</p>
+          <button type="button" class="ps2-btn-reset" id="ps2ResetSearchBtn">Limpiar búsqueda y ver todos</button>
+        `;
+        grid.appendChild(empty);
+        empty.querySelector("#ps2ResetSearchBtn").onclick = () => {
+          generoActual = "Todos";
+          searchInput.value = "";
+          renderizarGeneros();
+          renderizar("");
+        };
+        return;
+      }
+
       filtrados.forEach(juego => {
         const { nombre, short } = juego;
         const tieneShort = Boolean(obtenerIdYouTube(short));
@@ -1141,9 +1322,82 @@
     }
 
     function actualizarBarra() {
+      const vacio = seleccionados.size === 0;
       countEl.textContent = seleccionados.size;
-      sendBtn.disabled = seleccionados.size === 0;
+      sendBtn.disabled = vacio;
+      clearBtn.disabled = vacio;
+      reviewBtn.disabled = vacio;
     }
+
+    function renderizarModalRevision() {
+      reviewCount.textContent = seleccionados.size;
+      reviewList.innerHTML = "";
+      if (seleccionados.size === 0) {
+        cerrarRevision();
+        return;
+      }
+      Array.from(seleccionados).forEach((nombre, idx) => {
+        const item = document.createElement("div");
+        item.className = "ps2-review-item";
+        item.innerHTML = `
+          <span>${idx + 1}. ${nombre}</span>
+          <button type="button" class="ps2-review-remove" title="Quitar">✕</button>
+        `;
+        item.querySelector(".ps2-review-remove").onclick = () => {
+          seleccionados.delete(nombre);
+          actualizarBarra();
+          renderizar(searchInput.value);
+          renderizarModalRevision();
+        };
+        reviewList.appendChild(item);
+      });
+    }
+
+    function abrirRevision() {
+      if (seleccionados.size === 0) return;
+      renderizarModalRevision();
+      reviewModal.classList.add("open");
+    }
+
+    function cerrarRevision() {
+      reviewModal.classList.remove("open");
+    }
+
+    function enviarWhatsApp() {
+      if (seleccionados.size === 0) return;
+      const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
+      const extras = formatosElegidos.size > 0
+        ? `\n\nFormato / Servicio: ${Array.from(formatosElegidos).join(", ")}`
+        : "";
+      const mensaje = `Hola! Quiero pedir carga de PS2 con estos juegos:\n\n${lista}${extras}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+
+    clearBtn.addEventListener("click", () => {
+      seleccionados.clear();
+      actualizarBarra();
+      renderizar(searchInput.value);
+    });
+
+    reviewBtn.addEventListener("click", abrirRevision);
+    reviewClose.addEventListener("click", cerrarRevision);
+    reviewModal.addEventListener("click", (e) => {
+      if (e.target === reviewModal) cerrarRevision();
+    });
+
+    formatChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const fmt = chip.dataset.format;
+        if (formatosElegidos.has(fmt)) {
+          formatosElegidos.delete(fmt);
+          chip.classList.remove("active");
+        } else {
+          formatosElegidos.add(fmt);
+          chip.classList.add("active");
+        }
+      });
+    });
 
     searchInput.addEventListener("input", (e) => {
       renderizar(e.target.value);
@@ -1152,12 +1406,8 @@
       }
     });
 
-    sendBtn.addEventListener("click", () => {
-      const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
-      const mensaje = `Hola! Quiero pedir carga de PS2 con estos juegos:\n\n${lista}`;
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank");
-    });
+    sendBtn.addEventListener("click", enviarWhatsApp);
+    reviewSendBtn.addEventListener("click", enviarWhatsApp);
 
     renderizarGeneros();
     renderizar("");
