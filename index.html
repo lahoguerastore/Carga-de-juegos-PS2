@@ -299,7 +299,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    align-items: start;
+    align-items: stretch;
   }
   @media (min-width: 600px) {
     .ps2-grid {
@@ -315,6 +315,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    height: 100%;
     cursor: pointer;
     transition: 0.15s;
     user-select: none;
@@ -361,7 +362,6 @@
     padding: 9px 8px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     flex-grow: 1;
     gap: 7px;
     text-align: center;
@@ -371,7 +371,8 @@
     line-height: 1.25;
     color: #f5f5f5;
     word-break: break-word;
-    min-height: 32px;
+    flex-grow: 1;
+    min-height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1290,7 +1291,7 @@
         card.innerHTML = `
           <div class="ps2-cover-box">
             <img src="${rutaExacta}" alt="${nombre}" loading="lazy"
-                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${rutaCapitalizada}';}else{this.parentElement.innerHTML='<span class=\\'ps2-cover-placeholder\\'>294 × 417<br>Sin portada</span>';}">
+                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${rutaCapitalizada}';}else{this.parentElement.innerHTML='<span class=\'ps2-cover-placeholder\'>294 × 417<br>Sin portada</span>';}">
           </div>
           <div class="ps2-card-body">
             <div class="ps2-card-title">${nombre}</div>
